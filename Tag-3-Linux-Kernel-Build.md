@@ -24,6 +24,6 @@ Connect the UART-Converter and open a serial console. Interrupt booting by press
 * setenv image zImage2
 * boot
 
-Now you new kernel boots.
+Now you new kernel boots. If there's an error, don't worry, just reboot and the original image zImage will boot up, allowing you to access the file-explorer again. However, when the kernel is ok, I suggest to use the command 'saveenv' to define the new kernel as the permanent boot default.
 
 Don't forget to also copy the modules, but this is part of a future exercise :)
