@@ -1,4 +1,4 @@
-Zu Beginn ein Foliensatz über Linux (s. git folder folien).
+Zu Beginn ein Foliensatz über Linux.
 
 # Bootloader
 
