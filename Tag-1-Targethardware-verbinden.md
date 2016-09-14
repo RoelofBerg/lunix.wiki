@@ -11,3 +11,7 @@ http://www.prolific.com.tw/US/ShowProduct.aspx?p_id=225&pcid=41
 Dann mit ifconfig die IP-Adresse ermitteln
 
 Danach mit ssh an diese IP-Adresse verbinden
+
+Es gibt auch einen Webserver an dieser IP-Adresse
+
+Daran kann man z.B. das Arduino-Script modifizieren
