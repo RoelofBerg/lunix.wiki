@@ -1,3 +1,5 @@
+Zu Beginn ein Foliensatz über Linux (s. git folder folien).
+
 # Bootloader
 
 Übung: Beim Start mit Tastendruck auf RS-232 das Booten unterbrechen
