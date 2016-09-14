@@ -1,3 +1,16 @@
+# Kernel anpassen
+
+* Auf Target 'uname' eingeben
+* Wir wollen den Kernel anpassen, zur Übung eine andere Ausgabe mit 'uname'. (Das ist außerdem guter Stil, wenn man den Kernel verändert.)
+
+## Übungsschritte
+* Eigenen kernel kompilieren
+* Im Schritt "make menuconfig" verändern von CONFIG_LOCALVERSION unter General Setup -> Local version das Suffix "LUNIX" hinzufügen.
+* Dann diesen Kernel auf's Target installieren und nochmal booten
+* Nach dem Booten auf dem Target 'uname' eingeben -> Da müsste nun "LUNIX" auftauchen.
+
+## Quellen:
+
 The sources are already present on your VMWare image in ~/kernel/udooneo-dev/linux-kernel.
 (In case you don't use the VMWare image, install Ubuntu 14.04 or 15.4 and follow http://www.udoo.org/docs-neo/Kernel_Hacking/Get_the_sources.html)
 
