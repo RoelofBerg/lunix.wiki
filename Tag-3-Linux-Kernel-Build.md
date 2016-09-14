@@ -1,0 +1,17 @@
+The sources are already present on your VMWare image in ~/kernel/udooneo-dev/linux-kernel.
+(In case you don't use the VMWare image, install Ubuntu 14.04 or 15.4 and follow http://www.udoo.org/docs-neo/Kernel_Hacking/Get_the_sources.html)
+
+Then to build the kernel and the kernel-modules follow the instructions from:
+* http://www.udoo.org/docs-neo/Kernel_Hacking/Compile_the_kernel.html
+(Tested on Ubuntu 15.4 and Ubuntu 14.04)
+
+Afterwards copy the file zImage to the UDOO board (rename it to zImage2)
+You can do this by connecting the UDOO board by USB, then the file-explorer shows the UDOOs filesystem, as if it was an USB-stick, then just DragNDrop the file to the target :) (Linux has allredy all drivers, Windows not, see elsewhere in this wiki)
+
+Connect the UART-Converter and open a serial console. Interrupt booting by pressing a key, the U-Boot console shows up, there enter:
+* setenv image zImage2
+* boot
+
+Now you new kernel boots.
+
+Don't forget to also copy the modules, but this is part of a future exercise :)
