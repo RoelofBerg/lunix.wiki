@@ -25,7 +25,7 @@ Afterwards rename the file zImage to zImage2
 * cd arch/arm/boot
 * mv zImage zImage2
 
-and copy the file zImage to the UDOO board. You can do this by connecting the UDOO board by USB, then the file-explorer shows the UDOOs filesystem, as if it was an USB-stick, then just DragNDrop the file to the target :) (Linux has allredy all drivers, Windows not, see elsewhere in this wiki)
+and copy the file zImage to the UDOO board. You can do this by connecting the UDOO board by USB, then the file-explorer shows the UDOOs filesystem, as if it was an USB-stick, then just DragNDrop the file to the target :) (Linux has allredy all drivers, Windows not, see elsewhere in this wiki). Don't forget the 'sync' command to flush the filesystem buffers.
 
 Connect the UART-Converter and open a serial console. Interrupt booting by pressing a key, the U-Boot console shows up, there enter:
 * setenv image zImage2
