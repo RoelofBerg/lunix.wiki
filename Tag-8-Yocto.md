@@ -97,8 +97,9 @@ Build the source (only of our hello package):
 
     MACHINE=udooneo source oe-init-build-env build-hello
 
-We're in the build-hello directory now and (as in the very beginning with udooneo) we need to make known our new layer to Yocto.
+We're in the build-hello directory now and (as in the very beginning with udooneo) we need to make known our new layer to Yocto. Go back into the main conf directory
 
+    cd ~/lunix/yocto/build
     nano conf/bblayers.conf
 		     
 Add one line to BBLAYERS like here the last one:
