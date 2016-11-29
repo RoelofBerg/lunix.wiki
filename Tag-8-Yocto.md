@@ -75,9 +75,13 @@ Download hello application:
 
     wget ftp://ftp.gnu.org/gnu/hello/hello-2.7.tar.gz
 
+    tyr -xfz hello-2.7.tar.gz
+
+    md5sum hello-2.7/COPYING
+
     md5sum hello-2.7.tar.gz
 		     
-Copy the md5-sum into the clipboard. Create a bitbake command file for the hello application in our meta-lunix recipe. Use the md5-sum from the clipboard in the md5=... section.
+Create a bitbake command file for the hello application in our meta-lunix recipe. Use the md5-sum from above in the md5=... section. From the file COPYING into LIC_FILEC_CHECKSUM and from the .tar.gz into SRC_URI[md5sum] (replace the "...").
 
 (Yocto will lateron also download the application and build from source - as with any other package too.)
 		     
@@ -89,6 +93,7 @@ Copy the md5-sum into the clipboard. Create a bitbake command file for the hello
 >     LIC_FILES_CHKSUM = "file://COPYING;md5=d32239bcb673463ab874e80d47fae504" 
 >     PR = "r0" 
 >     SRC_URI = "${GNU_MIRROR}/hello/hello-${PV}.tar.gz" 
+>     SRC_URI[md5sum] = "..."
 >     inherit autotools gettext 
 		     
 Build the source (only of our hello package):
