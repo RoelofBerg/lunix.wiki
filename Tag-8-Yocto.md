@@ -81,7 +81,7 @@ Download hello application:
 
     md5sum hello-2.7.tar.gz
 		     
-Create a bitbake command file for the hello application in our meta-lunix recipe. Use the md5-sum from above in the md5=... section. From the file COPYING into LIC_FILEC_CHECKSUM and from the .tar.gz into SRC_URI[md5sum] (replace the "...").
+Create a bitbake command file for the hello application in our meta-lunix recipe. Use the md5-sum from above in the md5=... section. From the file COPYING into LIC_FILEC_CHECKSUM and from the .tar.gz into SRC_URI[md5sum].
 
 (Yocto will lateron also download the application and build from source - as with any other package too.)
 		     
@@ -93,7 +93,7 @@ Create a bitbake command file for the hello application in our meta-lunix recipe
 >     LIC_FILES_CHKSUM = "file://COPYING;md5=d32239bcb673463ab874e80d47fae504" 
 >     PR = "r0" 
 >     SRC_URI = "${GNU_MIRROR}/hello/hello-${PV}.tar.gz" 
->     SRC_URI[md5sum] = "..."
+>     SRC_URI[md5sum] = "fc01b05c7f943d3c42124942a2a9bb3a"
 >     inherit autotools gettext 
 		     
 Build the source (only of our hello package):
@@ -141,11 +141,16 @@ Now build the whole image again as written at the very beginning of the page.
 
 ## Übung 2:
 
+Mache ein Update von hello. Von V2.7 auf V2.9.
+Schritte: .bb-Datei umbenennen, die $(PV) Variable zeigt dann auf die neue Version (Product Version). Dann die Checksummen nochmal anpassen.
+
+## Übung 3:
+
 Download vom Morseprogramm
 Installation in Yocto
 Advanced: Einfügen in Autostart, sodass das nach dem Booten ertönt (Recherche)
 
-## Übung 3:
+## Übung 4:
 
 Kernelparameter verändern. Ihr erinnert Euch bestimmt an die Konfiguration der Kerneloptionen. Sobald man einen passenden Kernel konfiguriert hat (mit den Methoden, die Ihr schon kennt, kernel downloaden, make config, make install, auf SD-Karte kopieren ...), kann man die so für gut befundenen Einstellungen nach Yocto übertragen. Z.B. einen Diff zwischen der Yocto-Config und der eigenen machen und dann die Änderungen wie folgt einpflegen (sie überschreiben vorhandene):
 
