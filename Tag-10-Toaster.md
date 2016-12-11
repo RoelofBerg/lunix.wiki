@@ -6,23 +6,23 @@ Toaster is a web frontend for yocto. During a yocto build Toaster supervises the
 
 # Step 1: Download toaster and prerequisites
 
-  mkdir ~/lunix/toaster
-  cd ~/lunix/toaster
-  wget https://bootstrap.pypa.io/get-pip.py
-  sudo python get-pip.py
-  sudo pip install django==1.5
+> mkdir ~/lunix/toaster
+> cd ~/lunix/toaster
+> wget https://bootstrap.pypa.io/get-pip.py
+> sudo python get-pip.py
+> sudo pip install django==1.5
 
 Django is a PHP Webframework
 
 # Step 2: Tell toaster so start supervision
 
-  source toaster start
+> source toaster start
 
 # Step 3: Execute a build, toaster will watch
 
-  cd ~/lunix/yocto
-  MACHINE=udooneo source ./setup-environment build
-  MACHINE=udooneo bitbake udoo-image-full-cmdline
+> cd ~/lunix/yocto
+> MACHINE=udooneo source ./setup-environment build
+> MACHINE=udooneo bitbake udoo-image-full-cmdline
 
 ## B) Get familiar with Toaster
 
@@ -40,31 +40,31 @@ http://www.yoctoproject.org/docs/1.8/toaster-manual/toaster-manual.html
 
 Which layer offers the package "busybox" and which license does it have ? 
 
-  Hint: In the Toaster-Browserinterface select your build in "Recent Builds" anklicken, then "recipes".
+> Hint: In the Toaster-Browserinterface select your build in "Recent Builds" anklicken, then "recipes".
 
 Which recipe consumed the most build time ?
 
 Remember: Layer -> Recipe -> Task
 
- Which task was executed at the very beginning ?
+Which task was executed at the very beginning ?
 
 Which task (not recipe as above, task !) used the most harddisk-time (IO-time)
 
- Hint: Click on "Edit Columns", then sort
+> Hint: Click on "Edit Columns", then sort
 
 Which layers does your target contain ?
 
- Hint: Menu/Configuration -> BBLAYERS
+> Hint: Menu/Configuration -> BBLAYERS
 
 Advanced question: When you'd want to remove one of this layers, where would you do this ?
 
 Which name will the final image have ?
 
- Look into cfg variable IMAGE_NAME
+> Look into cfg variable IMAGE_NAME
 
 Which parts form this name ?
 
-  Hint: Use the help-button on the right.
+> Hint: Use the help-button on the right.
 
 Exercise 2: Debugging
 
@@ -76,4 +76,4 @@ How would Toaster help you in case of a real error to find the flaw ?
 
 Have a look at your target file system. Detect any file you don't like. Remove it !
 
-  Hint: Use the Yocto packages dialog to find it's .bb source and add a delete command. 
+> Hint: Use the Yocto packages dialog to find it's .bb source and add a delete command. 
