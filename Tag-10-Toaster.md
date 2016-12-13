@@ -81,7 +81,8 @@ Which parts form this name ?
 
 Open on the left menu the image, then click right on the link "directory structure"
 
-Have a look at your target file system. Detect any file you don't like. Remove it !
+Imagine, the program /bin/zcat has a security flaw and needs to be removed. Find the responsible .bb
+file, remove zcat, build a new image, boot your target and verify that it is not present anymore.
 
 ## Exercise 3: Debugging
 
