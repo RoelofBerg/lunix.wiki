@@ -81,12 +81,14 @@ Which parts form this name ?
 
 Open on the left menu the image, then click right on the link "directory structure"
 
-Imagine, the program /bin/zcat.gzip has a security flaw and needs to be removed. Find the responsible .bb
-file, remove zcat, build a new image, boot your target and verify that it is not present anymore.
+Imagine, the program /bin/zcat has a security flaw and needs to be removed. Find the responsible .bb
+file (klick near zcat.gzip), remove zcat, build again and look into the filesystem of the new version (once it appears in toaster).
 
 > Hint: When you know the name of the .bb file for finding it, use:
 
 > find . -name 'yourfinding.bb'
+
+Optional: Boot your target and verify that it is not present anymore
 
 ## Exercise 3: Debugging
 
