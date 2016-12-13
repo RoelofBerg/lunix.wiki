@@ -1,17 +1,15 @@
 Toaster is a web frontend for yocto. During a yocto build Toaster supervises the build and can give you information for debugging/understanding/optimization afterwards. Also Toaster can act as an automated build server, building several configurations.
 
+AI: Zu Busybox-Tag verschieben
 # Prerequisite
-
-> nano ~/.profile
-
-Ensure that the following lines are present at the end of the file:
-> export PATH=/home/lunix/lunix/bitbake/bitbake/bin/:$PATH
-
-> export PYTHONPATH=/home/lunix/lunix/bitbake/bitbake/lib:$PYTHONPATH
 
 # A) Install Toaster and let it watch a yocto build-procedure
 
 ## Step 1: Download toaster and prerequisites
+
+> cd ~/lunix/yocto
+
+> MACHINE=udooneo source ./setup-environment build
 
 > mkdir ~/lunix/toaster
 
@@ -21,19 +19,17 @@ Ensure that the following lines are present at the end of the file:
 
 > sudo python get-pip.py
 
-> cd ~/lunix/yocto
-
 > sudo pip install -r /home/lunix/lunix/bitbake/bitbake/toaster-requirements.txt
 
 Django is a PHP Webframework
 
 ## Step 2: Tell toaster so start supervision
 
+> cd ~/lunix/yocto
+
 > source toaster start
 
 ## Step 3: Execute a build, toaster will watch
-
-> MACHINE=udooneo source ./setup-environment build
 
 > MACHINE=udooneo bitbake udoo-image-full-cmdline
 
