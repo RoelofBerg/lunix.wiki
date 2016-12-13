@@ -1,5 +1,14 @@
 Toaster is a web frontend for yocto. During a yocto build Toaster supervises the build and can give you information for debugging/understanding/optimization afterwards. Also Toaster can act as an automated build server, building several configurations.
 
+# Prerequisite
+
+> nano ~/.profile
+
+Ensure that the following lines are present at the end of the file:
+> export PATH=/home/lunix/lunix/bitbake/bitbake/bin/:$PATH
+
+> export PYTHONPATH=/home/lunix/lunix/bitbake/bitbake/lib:$PYTHONPATH
+
 # A) Install Toaster and let it watch a yocto build-procedure
 
 ## Step 1: Download toaster and prerequisites
