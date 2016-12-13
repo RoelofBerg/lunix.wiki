@@ -12,13 +12,13 @@ Toaster is a web frontend for yocto. During a yocto build Toaster supervises the
 
 > sudo python get-pip.py
 
-> sudo pip install django==1.8.1
+> cd ~/lunix/yocto
+
+> sudo pip install -r /home/lunix/lunix/bitbake/bitbake/toaster-requirements.txt
 
 Django is a PHP Webframework
 
 ## Step 2: Tell toaster so start supervision
-
-> cd ~/lunix/yocto
 
 > source toaster start
 
