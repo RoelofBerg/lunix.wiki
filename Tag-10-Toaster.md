@@ -5,9 +5,13 @@ Toaster is a web frontend for yocto. During a yocto build Toaster supervises the
 ## Step 1: Download toaster and prerequisites
 
 > mkdir ~/lunix/toaster
+
 > cd ~/lunix/toaster
+
 > wget https://bootstrap.pypa.io/get-pip.py
+
 > sudo python get-pip.py
+
 > sudo pip install django==1.5
 
 Django is a PHP Webframework
@@ -19,7 +23,9 @@ Django is a PHP Webframework
 ## Step 3: Execute a build, toaster will watch
 
 > cd ~/lunix/yocto
+
 > MACHINE=udooneo source ./setup-environment build
+
 > MACHINE=udooneo bitbake udoo-image-full-cmdline
 
 # B) Get familiar with Toaster
