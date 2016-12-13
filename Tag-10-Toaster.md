@@ -31,6 +31,8 @@ Django is a PHP Webframework
 
 ## Step 3: Execute a build, toaster will watch
 
+> cd build 
+
 > MACHINE=udooneo bitbake udoo-image-full-cmdline
 
 # B) Get familiar with Toaster
