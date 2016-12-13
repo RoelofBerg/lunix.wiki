@@ -77,14 +77,16 @@ Which parts form this name ?
 
 > Hint: Use the help-button on the right.
 
-## Exercise 2: Debugging
+## Exercise 2: Which file comes from which .bb ?
+
+Open on the left menu the image, then click right on the link "directory structure"
+
+Have a look at your target file system. Detect any file you don't like. Remove it !
+
+## Exercise 3: Debugging
 
 Inject a mistake into any .bb file, execute the build (see "step 3" above), then have a look at Toaster.
 
 How would Toaster help you in case of a real error to find the flaw ?
 
-## Exercise 3: Which file comes from which .bb ?
 
-Have a look at your target file system. Detect any file you don't like. Remove it !
-
-> Hint: Use the Yocto packages dialog to find it's .bb source and add a delete command. 
