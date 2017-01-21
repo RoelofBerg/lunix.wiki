@@ -20,3 +20,4 @@ Linux from Scratch mit Busybox:
 
     ls busybox busybox_unstripped
 
+Uart-Adapter Treiber für Windows: http://www.prolific.com.tw/US/ShowProduct.aspx?p_id=225&pcid=41
