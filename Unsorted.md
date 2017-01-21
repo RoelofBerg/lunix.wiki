@@ -5,3 +5,12 @@ M4: GPIO_102, Pin 13 an J6, (gleichzeitig mit LED0 verbunden)
 Links:
 http://www.makelinux.net/kernel_map/
 
+Linux from Scratch mit Busybox:
+> mkdir busybox
+> cd busybox/
+> git clone http://git.busybox.net/busybox/
+> cd busybox/
+> make CROSS_COMPILE=/usr/bin/arm-linux-gnueabi- defconfig
+> make CROSS_COMPILE=/usr/bin/arm-linux-gnueabi-
+> ls busybox busybox_unstripped
+
