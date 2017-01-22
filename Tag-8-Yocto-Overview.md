@@ -1,7 +1,8 @@
 ## Yocto Basisbuild
-    cd lunix/yocto
 
-    MACHINE=udooneo source ./setup-environment build
+    cd ~/dev/udoo-community-bsp
+
+    MACHINE=udooneo DISTRO=fslc-framebuffer source ./setup-environment build
 
     less conf/bblayer.conf
 
