@@ -7,31 +7,27 @@ AI: Zu Busybox-Tag verschieben
 
 ## Step 1: Download toaster and prerequisites
 
-> cd ~/lunix/yocto
+> sudo apt-get install pip3
 
-> MACHINE=udooneo source ./setup-environment build
+> cd ~/dev/udoo-community-bsp
 
-> mkdir ~/lunix/toaster
+> MACHINE=udooneo DISTRO=fslc-framebuffer source ./setup-environment build
 
-> cd ~/lunix/toaster
-
-> wget https://bootstrap.pypa.io/get-pip.py
-
-> sudo python get-pip.py
-
-> sudo pip install -r /home/lunix/lunix/bitbake/bitbake/toaster-requirements.txt
+> sudo pip3 install -r ~/dev/udoo-community-bsp/sources/poky/bitbake/bitbake/toaster-requirements.txt
 
 Django is a PHP Webframework
 
 ## Step 2: Tell toaster so start supervision
 
-> cd ~/lunix/yocto
+(Skip the first two commands if done already in your shell session).
+
+> cd ~/dev/udoo-community-bsp
+
+> MACHINE=udooneo DISTRO=fslc-framebuffer source ./setup-environment build
 
 > source toaster start
 
 ## Step 3: Execute a build, toaster will watch
-
-> cd build 
 
 > MACHINE=udooneo bitbake udoo-image-full-cmdline
 
