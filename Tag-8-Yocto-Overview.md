@@ -1,6 +1,36 @@
 ## Yocto Basisbuild
 
+Mit folgenden Kommandos bekommt man das udoo-community-bsp auf seinen Rechner (bitte NICHT ausführen, das habt Ihr schon drauf).
+
+    #mkdir ~/bin
+
+    #curl http://commondatastorage.googleapis.com/git-repo-downloads/repo > ~/bin/repo
+
+    #chmod a+x ~/bin/repo
+
+    #PATH=${PATH}:~/bin
+
+    #mkdir ~/tmp/udoo-community-bsp
+
+    #cd ~/tmp/udoo-community-bsp
+
+    #repo init -u https://github.com/graugans/fsl-community-bsp-platform -b morty
+
+    #repo sync
+
+Ihr habt auch schon einen Folder mit Downloads auf Eurem Rechner (wegen langsamem Internet):
+
     cd ~/dev/udoo-community-bsp
+
+    ls downloads
+
+Dieser Folder würde sich normalerweise beim ersten Compile automatisch füllen. Man kann auch
+sehr einfach (eine Zeile im CFG-File) konfigurieren, dass ein Share im Company-Netzwerk genutzt
+wird, am besten denselben für alle Entwickler.
+
+AI: Hier mal die Stelle zeigen
+
+Hat man einmal die Quellen, kann man mit folgenden Kommandos bauen:
 
     MACHINE=udooneo DISTRO=fslc-framebuffer source ./setup-environment build
 
