@@ -5,6 +5,10 @@ Wir installieren die SD-Karte und verbinden das USB-Kabel: Target Bootet. Eine v
 Seriellen UART RS232 Adapter verbinden:
 http://gmacario.github.io/howto/udoo/neo/embedded/software/development/2015/11/08/connecting-to-udoo-neo-serial-console.html
 
+In der Console "putty" starten, Serial auswählen
+line: /dev/ttyUSB0
+Speed: 115200
+
 Dann mit ifconfig die IP-Adresse ermitteln
 
 Danach mit ssh an diese IP-Adresse verbinden
