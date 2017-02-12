@@ -9,6 +9,14 @@ In der Console "sudo putty" starten, Serial auswählen
 line: /dev/ttyUSB0
 Speed: 115200
 
+Mit Druck auf <Return> sollte man dann eine Ausgabe provozieren können.
+
+Target rebooten, dann (wie auf der Ausgabe aufgefordert) einloggen mit.
+
+Username: udooer
+
+Password: udooer
+
 Dann mit ifconfig die IP-Adresse ermitteln
 
 Danach mit ssh an diese IP-Adresse verbinden
