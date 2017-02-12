@@ -92,11 +92,30 @@ Den Namen "lunix" haben wir hier frei gewählt, man kann den Treiber unter belie
 
     ls /dev/
 
-Nun sieht man den lunix-Treiber und kann etwas dorthin senden:
+Nun sieht man den lunix-Treiber und kann davon Daten abrufen:
 
-    echo LunixRocks > /dev/lunix
+    cat /dev/lunix
 
-Diese Zeile bewirkt, dass die Funktion my_read() aufgerufen wird (bitte Quellcode noch mal ansehen) und LunixRocks übergeben bekommt. So kommuniziert Userland mit Kernel. Mit 'dmesg' sieht man dann die Ausgaben "In chardrv read routine." etc. 
+Ta da -> Wir sehen "Hello World"
+
+Diese Zeile bewirkt, dass die Funktion my_read() aufgerufen wird (bitte Quellcode noch mal ansehen) und darin ist der Code, der "Hello World" vom Treiber an die Shell zurückgibt. Mit 'dmesg' sieht man dann die Ausgaben "In chardrv read routine." etc. (wie im Quellcode geschrieben).
+
+## Bonus-Übung
+
+Den String "Hello World" ändern.
+
+* Aufräumen
+
+    sudo rmmod ~/lunix-ko
+    sudo rm /dev/lunix
+
+* Ändert den String in output[] von "Hello World", auf "Lunix Rocks", kompilliert und übertragt das .ko File. Dann wieder insmod und mknod wie oben aufrufen.
+
+    cat /dev/lunix
+
+Nun müsstet Ihr "Lunix Rocks" sehen :)
+
+So kommuniziert Userland mit Kernel. Man kann auch my_write(), my_seek() etc. anlegen, um in beide Richtungen kommunizieren zu können. 
 
 # Übungen für zuhause
 
