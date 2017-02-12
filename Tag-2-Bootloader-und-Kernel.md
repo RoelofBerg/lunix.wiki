@@ -25,20 +25,38 @@ http://www.tldp.org/LDP/Linux-Filesystem-Hierarchy/html/
 
 ## Übungsschritte
 * Eigenen kernel kompilieren
+
+    cd ~/dev/linux_kernel
+
+    ARCH=arm make udoo_neo_defconfig
+
+    ARCH=arm make menuconfig
+
 * Im Schritt "make menuconfig" verändern von CONFIG_LOCALVERSION unter General Setup -> Local version das Suffix "LUNIX" hinzufügen.
-* Dann diesen Kernel auf's Target installieren und nochmal booten
+
+    ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- make zImage -j4
+
+Last line of output will be something like: Kernel: arch/arm/boot/zImage is ready
+
+We also need to build compatible device tree and module files
+
+    ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- make dtbs -j4
+
+    ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- make modules -j4
+
+* Copy the new kernel (and modules and .dtb) onto the target
+
+    scp ~/dev/linux_kernel/arch/arm/boot/zImage root@192.168.7.2:/boot/zImage
+
+    Passwort: ubuntu
+
+    (Man kann alternativ die SD-Karte an den PC anschließen und per File Explorer kopieren)
+
+    sync
+
+    (Zum rebooten "sudo reboot" auf TARTET-Console eingeben, alternativ der Reset-Taster bei den LEDs)
+
 * Nach dem Booten auf dem Target 'uname' eingeben -> Da müsste nun "LUNIX" auftauchen.
-
-## Quellen:
-
-The sources are already present on your VMWare image in ~/kernel/udooneo-dev/linux-kernel.
-(In case you don't use the VMWare image, install Ubuntu 14.04 or 15.4 and follow http://www.udoo.org/docs-neo/Kernel_Hacking/Get_the_sources.html)
-
-Then to build the kernel and the kernel-modules follow the instructions from:
-* http://www.udoo.org/docs-neo/Advanced_Topics/Compile_Linux_Kernel.html
-
-Last line of output will be something like:
-* Kernel: arch/arm/boot/zImage is ready
 
 Afterwards rename the file zImage to zImage2 
 
