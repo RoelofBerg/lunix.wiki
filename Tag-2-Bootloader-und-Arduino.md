@@ -42,3 +42,11 @@ Open tools/boards/board manager
 Wait, then install "UDOO NEO (iMX6 SoloX) by UDOO Team", wait until finished
 
 Click on tools/board/udoo neo
+
+Open File/Examples/Basics/Blink
+
+Add the line "#define LED_BUILTIN 13" between comment section and source code.
+
+Execute "Sketch/Upload"
+
+Extension: You may want to try out other examples (file/examples)
