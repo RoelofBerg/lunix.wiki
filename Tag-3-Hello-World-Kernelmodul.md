@@ -2,7 +2,7 @@
 
 Ein Linux-System besteht nicht nur aus dem Kernel, sondern auch aus zugehörigen Kernelmodulen und einem Device Tree. Neben dem Kernel (zImage) müssen wir die auch bauen. (Module nur, wenn man Module verwendet, man kann auch alles in zImage einkompillieren).
 
-Bevor Ihr mit der Übung beginnt, "sudo reboot"ed Euer target und stellt mit "uname -r" sicher, dass LUNIX im Namen auftaucht. Falls nicht, habt Ihr eben "saveenv" verwendet, dann müsstet Ihr wieder den "/zImage" Kernel einstellen und noch mal "saveenv" aufrufen.
+Bevor Ihr mit der Übung beginnt, "sudo reboot"ed Euer target und stellt mit "uname -r" sicher, dass LUNIX im Namen auftaucht. Falls nicht, habt Ihr am Vortag "saveenv" verwendet, dann müsstet Ihr wieder den "/zImage" Kernel einstellen und noch mal "saveenv" aufrufen.
 
 Auf dem Host:
 
@@ -48,7 +48,9 @@ Remove unnecessary source code (on the target we won't need it, adjust the path 
 
     sudo mv ~/modules/* /lib/modules/
 
-# Übung: Eigenes Kernelmodul
+Dann "sudo reboot" und man hat sauber Kernel (zImage), Device Tree (.dtb) und die Module aus dem eigenen Kompilat verwendet. Den Namen vom Kernel (zImage) und vom Device Tree (.dtb File) kann man übrigens im Bootloader anpassen. Insbesondere die Anpassbarkeit des .dtb Files (das u.A. hardwareadressen/-layouts und Konstanten, wie z.B. die CPU-Clockspeed enthält) ist praktisch, wenn man mehrere Hardwareversionen mit derselben Firmware betreiben möchte.
+
+# Eigenes Kernelmodul
 
     cd ~/dev/lunix/hellokm
 
