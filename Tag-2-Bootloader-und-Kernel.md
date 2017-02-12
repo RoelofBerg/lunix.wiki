@@ -81,7 +81,9 @@ Auf dem Host:
 * On the target (putty):
 
     sudo mkdir /boot/dtsBak
+
     sudo mv /boot/dts/*.dtb /boot/dtsBak/
+
     sudo mv ~/*.dtb /boot/dts/
 
 ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- make firmware_install modules_install INSTALL_MOD_PATH=$ROOT_PARTITION
