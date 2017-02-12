@@ -109,3 +109,13 @@ Remove unnecessary source code (on the target we won't need it, adjust the path 
     sudo mv ~/firmware/* /lib/firmware/3.14.56LUNIX-g45a88ad-dirty
 
     sudo mv ~/modules/* /lib/modules/
+
+# Übung für zuhause
+
+Ein Blick auf dem Target auf "ls /lib/modules/3.14.56LUNIX-g45a88ad-dirty" offenbart, dass viel zu viele Treiber in "make menuconfig" aktiviert waren. Je mehr Treiber man dort ausschaltet, desto kleiner wird der Modules-Folder und auch der Kernel (je nachdem, ob der Treiber mit "*" oder mit "M" in menuconfig konfiguriert ist".
+
+* Vorsichtig sukzessive immer mehr Treiber in "make menuconfig" abschalten, booten, abschalten, booten.
+
+Das kann die Bootzeit bis auf < 1s reduzieren.
+
+Tip: Das Kopieren mit scp ins home und dann vom home nach /boot /lib kann man beim udooneo umgehen, inden man die virtuelle USB-Emulation verwendet. Dann reicht ein "install.sh" Script, um alles in einem Rutsch zu installieren.
