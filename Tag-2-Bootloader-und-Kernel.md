@@ -20,8 +20,8 @@ http://www.tldp.org/LDP/Linux-Filesystem-Hierarchy/html/
 
 # Kernel
 
-* Auf Target 'uname' eingeben
-* Wir wollen den Kernel anpassen, zur Übung eine andere Ausgabe mit 'uname'. (Das ist außerdem guter Stil, wenn man den Kernel verändert.)
+* Auf Target 'uname -r' eingeben
+* Wir wollen den Kernel anpassen, zur Übung eine andere Ausgabe mit 'uname -r'. (Das ist außerdem guter Stil, wenn man den Kernel verändert.)
 
 ## Übungsschritte
 * Eigenen kernel kompilieren
