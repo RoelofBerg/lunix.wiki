@@ -24,7 +24,7 @@ http://www.tldp.org/LDP/Linux-Filesystem-Hierarchy/html/
 * Wir wollen den Kernel anpassen, zur Übung eine andere Ausgabe mit 'uname -r'. (Das ist außerdem guter Stil, wenn man den Kernel verändert.)
 
 ## Übungsschritte
-* Eigenen kernel kompilieren
+* Eigenen kernel kompilieren (auf dem Host)
 
     cd ~/dev/linux_kernel
 
@@ -42,9 +42,10 @@ Last line of output will be something like: Kernel: arch/arm/boot/zImage is read
 
     scp ~/dev/linux_kernel/arch/arm/boot/zImage udooer@192.168.7.2:/home/udooer/
 
-* On the TARGET (putty) execute:
+* On the TARGET (putty) execute: (HINT: Use the middle mouse button for pasting in Linux, and esp. in putty)
 
     sudo cp /boot/zImage /boot/zImageBak
+
     sudo cp ~/zImage /boot/zImage
 
 (Man kann alternativ per File Explorer kopieren, weil UdooNEO die Bootpartition als virtuellen USB-Stick anzeigt. Sync nicht vergessen)
