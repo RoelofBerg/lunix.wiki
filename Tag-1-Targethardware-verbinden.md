@@ -17,9 +17,15 @@ Username: udooer
 
 Password: udooer
 
-Dann mit ifconfig die IP-Adresse ermitteln
+Dann die IP-Adresse des Targets ermitteln. Hinweis: Das Gerät fügt dem
+Hostsystem eine virtuelle USB-Netzwerkkarte hinzu. Dann hat der Host eine
+weitere IP-Adresse. Das Target hat selber auch eine IP-Adresse.
 
-Danach mit ssh an diese IP-Adresse verbinden
+Befehl: ifconfig
+
+Achtung: Auf dem Target ifconfig eingeben, nicht auf dem Host ;)
+
+Danach in putty mit ssh (statt seriell) an diese IP-Adresse verbinden
 
 Es gibt auch einen Webserver an dieser IP-Adresse
 
