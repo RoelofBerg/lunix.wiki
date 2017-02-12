@@ -86,6 +86,8 @@ Auf dem Host:
 
     sudo mv ~/*.dtb /boot/dts/
 
+    (Ignore "failed to preserver ownership" errors, we want this files to belong to root anyway.)
+
 ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- make firmware_install modules_install INSTALL_MOD_PATH=$ROOT_PARTITION
 
     ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- make modules -j4
