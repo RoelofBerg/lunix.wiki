@@ -1,0 +1,41 @@
+# Treiber integrieren
+
+Projekte 'hellokm', 'blinkding' und 'morse' vereinen.
+* echo /dev/luna
+Soll die Anzahl der gezählten Flanken ausgeben.
+
+## Aufgabe:
+
+Userspace Programm schreiben, dass periodisch /dev/luna ausliest und nach 5 Sekunden einen GPIO zur Soundausgabe zieht.
+
+## Zusatzaufgabe (optional):
+
+Ultraschallsensor aus dem Userspace abfragen.
+
+## Quellen:
+
+Ultraschallsensor: http://www.micropik.com/PDF/HCSR04.pdf
+
+Tongeber aus Amazon: " Nach etwas Recherche zum Beseitigen der Zweifel an meinen Fähigkeiten, habe ich das Modul einfach mal "anders herum" gepolt: 1) "-" des Moduls an den Signalausgang des Arduinos (Lautstärkeregelung über Analg-Pin nicht möglich!!!) 2) mittleren Pin an Dauerplus "+5V" des Arduinos 3) und "S" des Moduls an "GND" des Arduinos ...und siehe da, auf einmal kam der Ton. "
+
+Ref Link: http://falsinsoft.blogspot.de/2012/11/access-gpio-from-linux-user-space.html
+
+Example Code: http://www.udoo.org/docs-neo/Hardware_&_Accessories/GPIO.html
+
+shell commands für gpio25:
+
+Gpio25 definieren:
+
+echo 25 >/sys/class/gpio/export
+
+danach existiert Verzeichnis /sys/class/gpio/gpio25
+
+Richtung festlegen:
+
+echo out >/sys/class/gpio/gpio25/direction
+
+Mit 1 ein- mit 0 ausschalten:
+
+echo 1 >/sys/class/gpio/gpio25/value
+
+echo 0 >/sys/class/gpio/gpio25/value
