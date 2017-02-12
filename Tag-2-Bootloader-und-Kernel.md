@@ -44,9 +44,9 @@ Last line of output will be something like: Kernel: arch/arm/boot/zImage is read
 
 * On the TARGET (putty) execute: (HINT: Use the middle mouse button for pasting in Linux, and esp. in putty.)
 
-    sudo cp /boot/zImage /boot/zImageBak
+    sudo mv /boot/zImage /boot/zImageBak
 
-    sudo cp ~/zImage /boot/zImage
+    sudo mv ~/zImage /boot/zImage
 
 (Man kann alternativ per File Explorer kopieren, weil UdooNEO die Bootpartition als virtuellen USB-Stick anzeigt. Sync nicht vergessen)
 
@@ -66,9 +66,25 @@ Nun mit dem alten Kernel geht das Kommando "scp" auf jeden fall wieder und man k
 
 Ein Linux-System besteht nicht nur aus dem Kernel, sondern auch aus zugehörigen Kernelmodulen und einem Device Tree. Neben dem Kernel (zImage) müssen wir die auch bauen. (Module nur, wenn man Module verwendet, man kann auch alles in zImage einkompillieren).
 
+Bevor Ihr mit der Übung beginnt, "sudo reboot"ed Euer target und stellt mit "uname -r" sicher, dass LUNIX im Namen auftaucht. Falls nicht, habt Ihr eben "saveenv" verwendet, dann müsstet Ihr wieder den "/zImage" Kernel einstellen und noch mal "saveenv" aufrufen.
+
+Auf dem Host:
+
     cd ~/dev/linux_kernel
 
+* Device Tree 
+
     ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- make dtbs -j4
+
+    scp ~/dev/linux_kernel/arch/arm/boot/dts/*.dtb udooer@192.168.7.2:/home/udooer/
+
+* On the target (putty):
+
+    sudo mkdir /boot/dtsBak
+    sudo mv /boot/dts/*.dtb /boot/dtsBak/
+    sudo mv ~/*.dtb /boot/dts/
+
+ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- make firmware_install modules_install INSTALL_MOD_PATH=$ROOT_PARTITION
 
     ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- make modules -j4
 
