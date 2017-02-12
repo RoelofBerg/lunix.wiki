@@ -27,6 +27,16 @@ Achtung: Auf dem Target ifconfig eingeben, nicht auf dem Host ;)
 
 Danach in putty mit ssh (statt seriell) an diese IP-Adresse verbinden
 
+# Softwareinstallation unter Linux
+
+* Auf dem HOST "sudo apt-get install mc" installiert midnight commander
+
+    "mc" starten, mit der F10-Taste wieder verlassen
+
+* Auf dem TARGET "sudo apt-get install mc" probieren
+
+    Man sieht, dass es gehen würde, aber es ist gerade kein Internet am Target ;)
+
 # Arduino
 
 Die Targethardware hat zwei Kerne. Einen 1 GHz Cortex A9 und einen 200 MHz Cortex M4. Auf dem A9 läuft Linux, auf dem M4 läuft Arduino. A9/Linux ist an die äußeren PINs der Pinleisten verbunden, M4/Arduino auf die Inneren.
