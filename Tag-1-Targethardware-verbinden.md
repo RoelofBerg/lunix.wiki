@@ -27,6 +27,3 @@ Achtung: Auf dem Target ifconfig eingeben, nicht auf dem Host ;)
 
 Danach in putty mit ssh (statt seriell) an diese IP-Adresse verbinden
 
-Es gibt auch einen Webserver an dieser IP-Adresse
-
-Daran kann man z.B. das Arduino-Script modifizieren
