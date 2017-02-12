@@ -72,7 +72,7 @@ Auf dem Host:
 
     cd ~/dev/linux_kernel
 
-* Device Tree 
+* Step 1 (after zImage): Device Tree 
 
     ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- make dtbs -j4
 
@@ -88,8 +88,16 @@ Auf dem Host:
 
     (Ignore "failed to preserver ownership" errors, we want this files to belong to root anyway.)
 
-ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- make firmware_install modules_install INSTALL_MOD_PATH=$ROOT_PARTITION
+* Step 2 (after zImage): Kernel modules
 
-    ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- make modules -j4
+    rm -rf ~/tmp
 
-    scp
+    mkdir ~/tmp
+
+    ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- make firmware_install modules_install INSTALL_MOD_PATH=~/tmp
+
+    scp ~/tmp/* udooer@192.168.7.2:/home/udooer/
+
+* On the target (putty):
+
+    
