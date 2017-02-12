@@ -96,8 +96,11 @@ Auf dem Host:
 
     ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- make firmware_install modules_install INSTALL_MOD_PATH=~/tmp
 
-    scp ~/tmp/* udooer@192.168.7.2:/home/udooer/
+    scp -r ~/tmp/lib/* udooer@192.168.7.2:/home/udooer/
 
 * On the target (putty):
 
+    sudo mv /lib/firmware /lib/firmwareBak
+
+    sudo mv /lib/firmware /lib/firmwareBak
     
