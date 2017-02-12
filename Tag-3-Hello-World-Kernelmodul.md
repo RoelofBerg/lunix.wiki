@@ -62,7 +62,7 @@ Remove unnecessary source code (on the target we won't need it, adjust the path 
 
     scp lunix.ko udooer@192.168.7.2:/home/udooer/
 
-Auf Target:
+Auf dem Target (putty):
 
     sudo insmod ~/lunix.ko
 
@@ -70,11 +70,43 @@ Auf Target:
 
     dmesg
 
-Erwartet wird Meldung: module chardrv being loaded, darunter die major und minor nummer des Treibers.
+Erwartet wird Meldung: "module chardrv being loaded" (siehe Quellcode), darunter die major und minor Nummer der Treiberinstanz. Man sieht den Treiber auch mit:
 
     lsmod | grep lunix
 
-# Übung für zuhause
+Nun haben wir ein Character-Device als Treiber angelegt, doch können nichts dorthin senden.
+
+    ls -l /dev
+
+Man sieht die major/minor Nummern der geladenen Treiber :) Aber unser Treiber fehlt :( Angenommen, dmesg hatte uns die major 247 gezeigt (man kann Nummern auch statisch einkompilieren, aber dynamisch ist sauberer):
+
+    ls -l /dev | grep 247
+
+Dafür müssen wir es ins Filesystem einhängen, das geht mit dem Befehl "mknod". BITTE DIE IN DMESG GEFUNDENE NUMMER VERWENDEN. 
+
+    sudo mknod -m 666 /dev/lunix c 247 0
+
+Mit -m werden die Zugriffsrechte definiert (wie bei chmod, sichtbar mit ls -l /dev), c bedeutet character device (statt block device) und 247 ist die Major, 0 die Minor number
+
+Den Namen "lunix" haben wir hier frei gewählt, man kann den Treiber unter beliebigem Namen anlagen. Hinweis: Man kann einen Treiber auch gleich so programmieren, dass mknod entfällt (automatisches sich-selber-einhängen).
+
+    ls /dev/
+
+Nun sieht man den lunix-Treiber und kann etwas dorthin senden:
+
+    echo LunixRocks > /dev/lunix
+
+# Übungen für zuhause
+
+## Übung 1: Modul in Linux Sourctee und "make menuconfig" einhängen
+
+Man kann das eigene Modul auch in den Standard Sourcetree einfügen und über "make menuconfig" konfigurierbar machen. Das nennt sich dann "kernel patch". Wird ein "kernel patch" contributed und von Linus Torwalds akzeptiert, hat man Linux (also den Linux-Kernel) erweitert.
+
+* Schritt 1: Das Hello-Modul in /dev/linux_kernel an der richtigen Stelle einfügen und verbinden.
+
+* Schritt 2: "make menuconfig" ist sehr einfach erweiterbar, als Ergebnis bekommt man eine Kompilezeitkonstante, die man in der eigenen Software später verwenden kann.
+
+## Übung 2: Bootzeit beschleunigen
 
 Ein Blick auf dem Target auf "ls /lib/modules/3.14.56LUNIX-g45a88ad-dirty" offenbart, dass viel zu viele Treiber in "make menuconfig" aktiviert waren. Je mehr Treiber man dort ausschaltet, desto kleiner wird der Modules-Folder und auch der Kernel (je nachdem, ob der Treiber mit "*" oder mit "M" in menuconfig konfiguriert ist".
 
