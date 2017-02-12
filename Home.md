@@ -1,9 +1,4 @@
-Wilkommen zu den Wiki-Seiten der Lunix-Schulung.
+Diese Seiten beinhalten zusatzmaterial für meine Schulung zum Thema Embedded Linux. Man benötigt für die Ausführung ein etwa 5 GB großes Basissystem. Bei Interesse gerne wenden an:
 
-alle Schulungsteilnehmer dürfen gerne ändern, neue Seiten anlegen und so weiter. Bitte beachtet, dass dieser Bereich öffentlich ist.
-
-Haut in die Tasten ;)
-
-Vor Beginn der Übungen bitte git einrichten:
-git config --global user.email "your@mail.com"
-git config --global user.name "Your Name"
+Roelof Berg
+rberg@berg-solutions.de
