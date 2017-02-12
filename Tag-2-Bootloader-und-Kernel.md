@@ -42,7 +42,7 @@ Last line of output will be something like: Kernel: arch/arm/boot/zImage is read
 
     scp ~/dev/linux_kernel/arch/arm/boot/zImage udooer@192.168.7.2:/home/udooer/
 
-* On the TARGET (putty) execute: (HINT: Use the middle mouse button for pasting in Linux, and esp. in putty)
+* On the TARGET (putty) execute: (HINT: Use the middle mouse button for pasting in Linux, and esp. in putty.)
 
     sudo cp /boot/zImage /boot/zImageBak
 
