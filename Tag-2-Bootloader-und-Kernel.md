@@ -1,5 +1,3 @@
-Zu Beginn ein Foliensatz über Linux.
-
 # Bootloader
 
 Übung: Beim Start mit Tastendruck auf RS-232 das Booten unterbrechen
