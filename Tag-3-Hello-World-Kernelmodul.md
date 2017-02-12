@@ -96,6 +96,8 @@ Nun sieht man den lunix-Treiber und kann etwas dorthin senden:
 
     echo LunixRocks > /dev/lunix
 
+Diese Zeile bewirkt, dass die Funktion my_read() aufgerufen wird (bitte Quellcode noch mal ansehen) und LunixRocks übergeben bekommt. So kommuniziert Userland mit Kernel. Mit 'dmesg' sieht man dann die Ausgaben "In chardrv read routine." etc. 
+
 # Übungen für zuhause
 
 ## Übung 1: Modul in Linux Sourctee und "make menuconfig" einhängen
