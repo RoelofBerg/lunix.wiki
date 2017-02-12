@@ -94,11 +94,18 @@ Auf dem Host:
 
     ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- make firmware_install modules_install INSTALL_MOD_PATH=~/tmp
 
+Remove unnecessary source code (on the target we won't need it, adjust the path if your name differs)
+    
+    rm -rf ~/tmp/lib/modules/3.14.56LUNIX-g45a88ad-dirty/source
+
     scp -r ~/tmp/lib/* udooer@192.168.7.2:/home/udooer/
 
 * On the target (putty):
 
     sudo mv /lib/firmware /lib/firmwareBak
 
-    sudo mv /lib/firmware /lib/firmwareBak
+    sudo mv /lib/modules /lib/modulesBak
     
+    sudo mv ~/firmware /lib/firmware
+
+    sudo mv ~/modules ~/modulesBak
