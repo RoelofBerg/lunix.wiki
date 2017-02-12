@@ -106,6 +106,6 @@ Remove unnecessary source code (on the target we won't need it, adjust the path 
 
     sudo mv /lib/modules /lib/modulesBak
     
-    sudo mv ~/firmware /lib/firmware
+    sudo mv ~/firmware /lib/
 
-    sudo mv ~/modules ~/modulesBak
+    sudo mv ~/modules /lib/
