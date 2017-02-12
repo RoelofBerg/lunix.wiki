@@ -96,16 +96,16 @@ Auf dem Host:
 
 Remove unnecessary source code (on the target we won't need it, adjust the path if your name differs)
     
-    rm -rf ~/tmp/lib/modules/3.14.56LUNIX-g45a88ad-dirty/source
+    cd ~/tmp/lib
+
+    rm -rf /modules/3.14.56LUNIX-g45a88ad-dirty/source /modules/3.14.56LUNIX-g45a88ad-dirty/build
 
     scp -r ~/tmp/lib/* udooer@192.168.7.2:/home/udooer/
 
 * On the target (putty):
 
-    sudo mv /lib/firmware /lib/firmwareBak
-
-    sudo mv /lib/modules /lib/modulesBak
+    sudo mkdir /lib/firmware/3.14.56LUNIX-g45a88ad-dirty
     
-    sudo mv ~/firmware /lib/
+    sudo mv ~/firmware/* /lib/firmware/3.14.56LUNIX-g45a88ad-dirty
 
-    sudo mv ~/modules /lib/
+    sudo mv ~/modules/* /lib/modules/
