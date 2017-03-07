@@ -16,7 +16,7 @@ Ref Link: http://falsinsoft.blogspot.de/2012/11/access-gpio-from-linux-user-spac
 
 Example Code: http://www.udoo.org/docs-neo/Hardware_&_Accessories/GPIO.html
 
-shell commands für gpio25:
+shell commands für gpio25 (Pin 24):
 
 Gpio25 definieren:
 
