@@ -50,7 +50,7 @@ Aufgabe: Im Quellcode von morse.c GPIO auf Nummer 25 anpassen, dann morsen ...
 
 (Bei Fehler "host changed" oder so, einfach sudo für scp verwenden als override.)
 
-(Bei Connection-Fehler, "ifconfig" auf target eingeben. Erscheint "127.0.0.1" ist noch der Testkernel aktiv. Mit auf Target "cd /boot" und "cp zImageBak zImage" kann man den Originalkernen wieder aktivieren.)
+(Bei Connection-Fehler, "ifconfig" auf target eingeben. Erscheint "127.0.0.1" ist noch der Testkernel aktiv. Mit auf Target "cd /boot" und "cp zImageBak zImage" kann man den Originalkernen wieder aktivieren. Danach noch mal die GPIO-Richtung initialisieren, wie ganz oben beschrieben.)
 
 Dann auf Target starten:
 
