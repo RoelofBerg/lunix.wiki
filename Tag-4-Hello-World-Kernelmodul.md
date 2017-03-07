@@ -36,7 +36,7 @@ Remove unnecessary source code (on the target we won't need it, adjust the path 
     
     cd ~/tmp/lib
 
-    rm -rf /modules/3.14.56LUNIX-g45a88ad-dirty/source /modules/3.14.56LUNIX-g45a88ad-dirty/build
+    sudo rm -f modules/3.14.56Lunix-g45a88ad-dirty/source modules/3.14.56Lunix-g45a88ad-dirty/build
 
     scp -r ~/tmp/lib/* udooer@192.168.7.2:/home/udooer/
 
