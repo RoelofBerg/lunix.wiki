@@ -48,6 +48,8 @@ Aufgabe: Im Quellcode von morse.c GPIO auf Nummer 25 anpassen, dann morsen ...
 
 > scp a.out udooer@192.168.7.2:/home/udooer/
 
+(Bei Fehler "host changed" oder so, einfach sudo für scp verwenden als override.)
+
 Dann auf Target starten:
 
 > ./a.out
