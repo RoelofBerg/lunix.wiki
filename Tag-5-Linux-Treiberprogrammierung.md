@@ -76,3 +76,13 @@ Wir haben für /dev/luna - ein character device implementiert, das man auslesen 
 Intern wird die Methode int copy_to_user(void *dst, const void *src, unsigned int size); eingesetzt, um den String in den Userspace zu übertragen. Hier muß das Auslesen des Zählers eingebaut werden.
 
 Code im Repository: 'hellokm'.
+
+# Zusatzaufgabe 1: Treiber integrieren
+
+Projekte 'hellokm', 'blinkding' und 'morse' vereinen.
+* echo /dev/luna
+Soll die Anzahl der gezählten Flanken ausgeben.
+
+# Zusatzaufgabe 2: Treiber integrieren
+
+Userspace Programm schreiben, dass periodisch /dev/luna ausliest und nach 5 Sekunden einen GPIO zur Soundausgabe zieht.
