@@ -19,10 +19,28 @@ Schaltpläne ansehen und zwei Pins an den Steckerleisten identifizieren, die den
 * Also GPIO_7 via DTB deaktiveren und Pin 34 des Boards benutzen, das ist intern Pin 10 in GPIO_7.
 * Leitung von Pin 13 zu Pin 34 ziehen und das Arduino-Blinkprogramm starten führt zur Einspeisung des Testsignals. 
 
+    #define LED_BUILTIN 102
+
+    // the setup function runs once when you press reset or power the board
+    void setup() {
+      // initialize digital pin LED_BUILTIN as an output.
+      pinMode(LED_BUILTIN, OUTPUT);
+    }
+
+    // the loop function runs over and over again forever
+    void loop() {
+      digitalWrite(LED_BUILTIN, HIGH);   // turn the LED on (HIGH is the voltage level)
+      delay(1000);                       // wait for a second
+      digitalWrite(LED_BUILTIN, LOW);    // turn the LED off by making the voltage LOW
+      delay(1000);                       // wait for a second
+    }
+
 * Das Standard-Beispiel-Arduino-Script für LED-Blinken vom ersten Kurstag reicht hier aus, um den Teststimulus zu setzen. 
  * M4: GPIO_102, Pin 13 an J6, (das ist gleichzeitig mit LED0 verbunden)
 
 ### Schritt 2
+
+WENN ICH MICH VOM LETZTEN KURS RECHT ERINNERE, IST HIER NICHTS WEITER ZU VERÄNDERN
 
 PinMux konfigurieren. Den in Schritt 1 gefundenen Pin beim Booten auf GPIO-Betrieb stellen und auf "Eingang" konfigurieren. Idealerweise per Linux-Devicetree.
 
@@ -47,8 +65,6 @@ MX6SX_PAD_SD4_DATA6__GPIO6_IO_20         0x80000000  // {{external-gpio-18}}
 …
 
 Enabled-Flag in Little-Endian (0x00000080) sein (s. Datenblatt Bit 4). Man kann diesen Weg weiter verfolgen, also 0x82000000 (oder so, s. Datenblatt) dort reinschreiben.
-
-WENN ICH MICH VOM LETZTEN KURS RECHT ERINNERE, IST HIER NICHTS WEITER ZU VERÄNDERN
 
 ### Schritt 3
 
