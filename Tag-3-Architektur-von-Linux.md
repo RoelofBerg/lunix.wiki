@@ -38,4 +38,8 @@ echo 0 >/sys/class/gpio/gpio25/value
 
 Die Echo-Kommandos durch ein C-Programm ersetzen.
 
-Code siehe Repository: Morse.
+Code siehe Repository:
+cd ~/dev/lunix/morse
+
+Aufgabe: GPIO auf Nummer 25 anpassen, dann morsen ...
+
