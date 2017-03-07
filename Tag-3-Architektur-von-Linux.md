@@ -44,7 +44,7 @@ cd ~/dev/lunix/morse
 Aufgabe: Im Quellcode von morse.c GPIO auf Nummer 25 anpassen, dann morsen ...
 
 arm-linux-gnueabihf-gcc morse.c
-scp a.out ...
+scp a.out udooer@192.168.7.2:/home/udooer/
 
 Dann auf Target starten:
 ./a.out
