@@ -39,12 +39,15 @@ echo 0 >/sys/class/gpio/gpio25/value
 Die Echo-Kommandos durch ein C-Programm ersetzen.
 
 Auf dem Host:
-cd ~/dev/lunix/morse
+
+> cd ~/dev/lunix/morse
 
 Aufgabe: Im Quellcode von morse.c GPIO auf Nummer 25 anpassen, dann morsen ...
 
-arm-linux-gnueabihf-gcc morse.c
-scp a.out udooer@192.168.7.2:/home/udooer/
+> arm-linux-gnueabihf-gcc morse.c
+
+> scp a.out udooer@192.168.7.2:/home/udooer/
 
 Dann auf Target starten:
-./a.out
+
+> ./a.out
