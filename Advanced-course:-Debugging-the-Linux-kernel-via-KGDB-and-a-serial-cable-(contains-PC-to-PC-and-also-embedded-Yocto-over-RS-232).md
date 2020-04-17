@@ -41,7 +41,7 @@ You need two computers and a serial nullmodem cable. Check the cable by firiing 
 > And in files/kgdb.cfg I added the config fragment shown above (without the on ARM unavailable options CONFIG_RANDOMIZE_BASE and CONFIG_FRAME_POINTER)
 > )
 
-###You need on the second debugger computer, we call it „debugger pc":
+### You need on the second debugger computer, we call it „debugger pc":
 
 * Full kernel source code, same code you used to compile the kernel above. (If you compiled the .o and .ko objects in place and not in a build-folder you better not copy the directory from the other pc, where you called make etc. in, but then better grab fresh sources again.)
 * vmlinux file containing the symbols (lies in the kernel source root, or build folder on the highest level after kernel make).
